@@ -6,9 +6,6 @@
                             <2018-10-25 Thu>
 
 
-
-
-
 1 Description
 ═════════════
 
@@ -41,7 +38,7 @@
   │ ;;    :preface
   │ ;;    :when :unless :if
   │ ;;    :emacs< :emacs<= :emacs= :emacs> :emacs>=
-  │ ;;    :ensure :package :feather :straight :el-get
+  │ ;;    :ensure :package :vc :feather :straight :el-get
   │ ;;    :after
   │ ;;    :commands
   │ ;;    :bind :bind*
@@ -93,8 +90,8 @@
   │ (eval-and-compile
   │   (customize-set-variable
   │    'package-archives '(("org" . "https://orgmode.org/elpa/")
-  │ 		       ("melpa" . "https://melpa.org/packages/")
-  │ 		       ("gnu" . "https://elpa.gnu.org/packages/")))
+  │                        ("melpa" . "https://melpa.org/packages/")
+  │                        ("gnu" . "https://elpa.gnu.org/packages/")))
   │   (package-initialize)
   │   (unless (package-installed-p 'leaf)
   │     (package-refresh-contents)
@@ -125,13 +122,13 @@
   │   :doc "define customization properties of builtins"
   │   :tag "builtin" "internal"
   │   :custom ((user-full-name . "Naoya Yamashita")
-  │ 	   (user-mail-address . "conao3@gmail.com")
-  │ 	   (user-login-name . "conao3")
-  │ 	   (truncate-lines . t)
-  │ 	   (menu-bar-mode . t)
-  │ 	   (tool-bar-mode . nil)
-  │ 	   (scroll-bar-mode . nil)
-  │ 	   (indent-tabs-mode . nil)))
+  │            (user-mail-address . "conao3@gmail.com")
+  │            (user-login-name . "conao3")
+  │            (truncate-lines . t)
+  │            (menu-bar-mode . t)
+  │            (tool-bar-mode . nil)
+  │            (scroll-bar-mode . nil)
+  │            (indent-tabs-mode . nil)))
   │ 
   │ (leaf autorevert
   │   :doc "revert buffers when files on disk change"
@@ -145,7 +142,7 @@
   │   :emacs>= 24.3
   │   :ensure t
   │   :bind (("M-n" . flycheck-next-error)
-  │ 	 ("M-p" . flycheck-previous-error))
+  │          ("M-p" . flycheck-previous-error))
   │   :custom ((flycheck-emacs-lisp-initialize-packages . t))
   │   :hook (emacs-lisp-mode-hook lisp-interaction-mode-hook)
   │   :config
@@ -288,9 +285,9 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (when leaf-workable-p
-  │ 	 (leaf-pre-init)
-  │ 	 (require 'leaf)
-  │ 	 (leaf-init))))
+  │          (leaf-pre-init)
+  │          (require 'leaf)
+  │          (leaf-init))))
   │ 
   │     ;; 'nil will be just ignored it
   │     ((leaf leaf
@@ -393,27 +390,53 @@
   │     ;; If installation fails, update local cache and retry to install.
   │     ((leaf-handler-package macrostep macrostep nil)
   │      (if (package-installed-p 'macrostep)
-  │ 	 (package--update-selected-packages '(macrostep) nil)
+  │          (package--update-selected-packages '(macrostep) nil)
   │        (unless (assoc 'macrostep package-archive-contents)
-  │ 	 (package-refresh-contents))
+  │          (package-refresh-contents))
   │        (condition-case err
-  │ 	   (package-install 'macrostep)
-  │ 	 (error
-  │ 	  (condition-case err
-  │ 	      (progn
-  │ 		(package-refresh-contents)
-  │ 		(package-install 'macrostep))
-  │ 	    (error
-  │ 	     (display-warning 'leaf
-  │ 			      (format "In `macrostep' block, failed to :package of macrostep.  Error msg: %s"
-  │ 				      (error-message-string err)))))))))))
+  │            (package-install 'macrostep)
+  │          (error
+  │           (condition-case err
+  │               (progn
+  │                 (package-refresh-contents)
+  │                 (package-install 'macrostep))
+  │             (error
+  │              (display-warning 'leaf
+  │                               (format "In `macrostep' block, failed to :package of macrostep.  Error msg: %s"
+  │                                       (error-message-string err)))))))))))
   └────
 
 
 [leaf-keywords.el] <https://github.com/conao3/leaf-keywords.el>
 
 
-6.4 :preface, :init, :config keywords
+6.4 :vc keyword
+───────────────
+
+  `:vc' provide `package-vc-install' frontend.
+
+  ┌────
+  │ (cort-deftest-with-macroexpand leaf/vc
+  │   '(((leaf bbdb
+  │        :vc ( :url "https://git.savannah.nongnu.org/git/bbdb.git"
+  │              :lisp-dir "lisp"))
+  │      (prog1 'bbdb
+  │        (leaf-handler-vc bbdb
+  │          (bbdb
+  │           (:url "https://git.savannah.nongnu.org/git/bbdb.git" :lisp-dir "lisp")))))
+  │ 
+  │     ((leaf *bbdb-custom*
+  │        :vc (bbdb
+  │             :url "https://git.savannah.nongnu.org/git/bbdb.git"
+  │             :lisp-dir "lisp"))
+  │      (prog1 '*bbdb-custom*
+  │        (leaf-handler-vc *bbdb-custom*
+  │          (bbdb
+  │           (:url "https://git.savannah.nongnu.org/git/bbdb.git" :lisp-dir "lisp")))))))
+  └────
+
+
+6.5 :preface, :init, :config keywords
 ─────────────────────────────────────
 
   These keywords are provided to directly describe elisp with various
@@ -445,9 +468,9 @@
   │      (prog1 'leaf
   │        (preface-init)
   │        (when (some-condition)
-  │ 	 (package-preconfig)
-  │ 	 (require 'leaf)
-  │ 	 (package-init))))
+  │          (package-preconfig)
+  │          (require 'leaf)
+  │          (package-init))))
   │ 
   │     ;; multi sexp will be accepted
   │     ((leaf leaf
@@ -462,33 +485,33 @@
   │        (leaf-pre-init)
   │        (leaf-pre-init-after)
   │        (when
-  │ 	   (some-condition)
-  │ 	 (package-preconfig)
-  │ 	 (require 'leaf)
-  │ 	 (package-init))))
+  │            (some-condition)
+  │          (package-preconfig)
+  │          (require 'leaf)
+  │          (package-init))))
   │ 
   │     ;; you can use `progn' if you prefer it
   │     ((leaf leaf
   │        :preface (progn
-  │ 		  (leaf-pre-init)
-  │ 		  (leaf-pre-init-after))
+  │                   (leaf-pre-init)
+  │                   (leaf-pre-init-after))
   │        :when (some-condition)
   │        :require t
   │        :init (package-preconfig)
   │        :config (package-init))
   │      (prog1 'leaf
   │        (progn
-  │ 	 (leaf-pre-init)
-  │ 	 (leaf-pre-init-after))
+  │          (leaf-pre-init)
+  │          (leaf-pre-init-after))
   │        (when
-  │ 	   (some-condition)
-  │ 	 (package-preconfig)
-  │ 	 (require 'leaf)
-  │ 	 (package-init))))))
+  │            (some-condition)
+  │          (package-preconfig)
+  │          (require 'leaf)
+  │          (package-init))))))
   └────
 
 
-6.5 :defer-config keyword
+6.6 :defer-config keyword
 ─────────────────────────
 
   `:defer-config' is similar to `:config', but with `eval-after-load' as
@@ -502,8 +525,8 @@
   │      (prog1 'leaf
   │        (leaf-pre-init)
   │        (eval-after-load 'leaf
-  │ 	 (progn
-  │ 	   (leaf-init)))))
+  │          (progn
+  │            (leaf-init)))))
   │ 
   │     ((leaf leaf
   │        :init (leaf-init)
@@ -513,13 +536,13 @@
   │      (prog1 'leaf
   │        (leaf-init)
   │        (eval-after-load 'leaf
-  │ 	 (progn
-  │ 	   (leaf-pre-init)
-  │ 	   (leaf-pre-init-after)))))))
+  │          (progn
+  │            (leaf-pre-init)
+  │            (leaf-pre-init-after)))))))
   └────
 
 
-6.6 :commands keyword
+6.7 :commands keyword
 ─────────────────────
 
   `commands' keyword configures `autoload' for its leaf-block name.
@@ -534,8 +557,8 @@
   │      (prog1 'leaf
   │        (autoload #'leaf "leaf" nil t)
   │        (eval-after-load 'leaf
-  │ 	 '(progn
-  │ 	    (leaf-init)))))
+  │          '(progn
+  │             (leaf-init)))))
   │ 
   │     ;; multi symbols will be accepted
   │     ((leaf leaf
@@ -564,7 +587,7 @@
   └────
 
 
-6.7 :after keyword
+6.8 :after keyword
 ──────────────────
 
   `:after' keyword configure loading order.
@@ -581,9 +604,9 @@
   │        :config (leaf-browser-init))
   │      (prog1 'leaf-browser
   │        (eval-after-load 'leaf
-  │ 	 '(progn
-  │ 	    (require 'leaf-browser)
-  │ 	    (leaf-browser-init)))))
+  │          '(progn
+  │             (require 'leaf-browser)
+  │             (leaf-browser-init)))))
   │ 
   │     ;; multi symbols will be accepted
   │     ((leaf leaf-browser
@@ -592,11 +615,11 @@
   │        :config (leaf-browser-init))
   │      (prog1 'leaf-browser
   │        (eval-after-load 'orglyth
-  │ 	 '(eval-after-load 'org
-  │ 	    '(eval-after-load 'leaf
-  │ 	       '(progn
-  │ 		  (require 'leaf-browser)
-  │ 		  (leaf-browser-init)))))))
+  │          '(eval-after-load 'org
+  │             '(eval-after-load 'leaf
+  │                '(progn
+  │                   (require 'leaf-browser)
+  │                   (leaf-browser-init)))))))
   │ 
   │     ;; multi symbols in list will be accepted
   │     ((leaf leaf-browser
@@ -605,11 +628,11 @@
   │        :config (leaf-browser-init))
   │      (prog1 'leaf-browser
   │        (eval-after-load 'orglyth
-  │ 	 '(eval-after-load 'org
-  │ 	    '(eval-after-load 'leaf
-  │ 	       '(progn
-  │ 		  (require 'leaf-browser)
-  │ 		  (leaf-browser-init)))))))
+  │          '(eval-after-load 'org
+  │             '(eval-after-load 'leaf
+  │                '(progn
+  │                   (require 'leaf-browser)
+  │                   (leaf-browser-init)))))))
   │ 
   │     ;; duplicated symbol will be ignored
   │     ((leaf leaf-browser
@@ -618,11 +641,11 @@
   │        :config (leaf-browser-init))
   │      (prog1 'leaf-browser
   │        (eval-after-load 'orglyth
-  │ 	 '(eval-after-load 'org
-  │ 	    '(eval-after-load 'leaf
-  │ 	       '(progn
-  │ 		  (require 'leaf-browser)
-  │ 		  (leaf-browser-init)))))))
+  │          '(eval-after-load 'org
+  │             '(eval-after-load 'leaf
+  │                '(progn
+  │                   (require 'leaf-browser)
+  │                   (leaf-browser-init)))))))
   │ 
   │     ;; if specified t, assume leaf--name specified
   │     ((leaf leaf-browser
@@ -631,13 +654,13 @@
   │        :config (leaf-browser-init))
   │      (prog1 'leaf-browser
   │        (eval-after-load 'leaf-browser
-  │ 	 '(progn
-  │ 	    (require 'leaf-browser)
-  │ 	    (leaf-browser-init)))))))
+  │          '(progn
+  │             (require 'leaf-browser)
+  │             (leaf-browser-init)))))))
   └────
 
 
-6.8 :bind, :bind* keywords
+6.9 :bind, :bind* keywords
 ──────────────────────────
 
   `:bind' and `:bind*' provide frontend for keybind manager.
@@ -677,14 +700,14 @@
   │        (declare-function isearch-moccur "color-moccur")
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   ("M-o" . isearch-moccur)
-  │ 		   ("M-O" . isearch-moccur-all)))))
+  │                    ("M-o" . isearch-moccur)
+  │                    ("M-O" . isearch-moccur-all)))))
   │ 
   │     ;; multi cons-cell in list will be accepted
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      ("M-o" . isearch-moccur)
-  │ 	      ("M-O" . isearch-moccur-all)))
+  │               ("M-o" . isearch-moccur)
+  │               ("M-O" . isearch-moccur-all)))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -693,29 +716,29 @@
   │        (declare-function isearch-moccur "color-moccur")
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   ("M-o" . isearch-moccur)
-  │ 		   ("M-O" . isearch-moccur-all)))))
+  │                    ("M-o" . isearch-moccur)
+  │                    ("M-O" . isearch-moccur-all)))))
   │ 
   │     ;; bind to nil to unbind shortcut
   │     ((leaf color-moccur
   │        :bind (("M-s" . nil)
-  │ 	      ("M-s o" . isearch-moccur)
-  │ 	      ("M-s i" . isearch-moccur-all)))
+  │               ("M-s o" . isearch-moccur)
+  │               ("M-s i" . isearch-moccur-all)))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur-all) (autoload #'isearch-moccur-all "color-moccur" nil t))
   │        (declare-function isearch-moccur "color-moccur")
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (leaf-keys (("M-s")
-  │ 		   ("M-s o" . isearch-moccur)
-  │ 		   ("M-s i" . isearch-moccur-all)))))
+  │                    ("M-s o" . isearch-moccur)
+  │                    ("M-s i" . isearch-moccur-all)))))
   │ 
   │     ;; nested cons-cell list will be accepted
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (("M-o" . isearch-moccur)
-  │ 	       (("M-O" . isearch-moccur-all))
-  │ 	       ("M-s" . isearch-moccur-some))))
+  │               (("M-o" . isearch-moccur)
+  │                (("M-O" . isearch-moccur-all))
+  │                ("M-s" . isearch-moccur-some))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -726,16 +749,16 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (declare-function isearch-moccur-some "color-moccur")
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   ("M-o" . isearch-moccur)
-  │ 		   ("M-O" . isearch-moccur-all)
-  │ 		   ("M-s" . isearch-moccur-some)))))
+  │                    ("M-o" . isearch-moccur)
+  │                    ("M-O" . isearch-moccur-all)
+  │                    ("M-s" . isearch-moccur-some)))))
   │ 
   │     ;; use keyword at first element to bind specific map
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (:isearch-mode-map
-  │ 	       ("M-o" . isearch-moccur)
-  │ 	       ("M-O" . isearch-moccur-all))))
+  │               (:isearch-mode-map
+  │                ("M-o" . isearch-moccur)
+  │                ("M-O" . isearch-moccur-all))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -745,18 +768,18 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (:isearch-mode-map
-  │ 		    :package color-moccur
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (:isearch-mode-map
+  │                     :package color-moccur
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; specific map at top-level will be accepted
   │     ((leaf color-moccur
   │        :bind
   │        ("M-s O" . moccur)
   │        (:isearch-mode-map
-  │ 	("M-o" . isearch-moccur)
-  │ 	("M-O" . isearch-moccur-all)))
+  │         ("M-o" . isearch-moccur)
+  │         ("M-O" . isearch-moccur-all)))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -766,18 +789,18 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (:isearch-mode-map
-  │ 		    :package color-moccur
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (:isearch-mode-map
+  │                     :package color-moccur
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; use :package to deffering :isearch-mode-map declared
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (:isearch-mode-map
-  │ 	       :package isearch
-  │ 	       ("M-o" . isearch-moccur)
-  │ 	       ("M-O" . isearch-moccur-all))))
+  │               (:isearch-mode-map
+  │                :package isearch
+  │                ("M-o" . isearch-moccur)
+  │                ("M-O" . isearch-moccur-all))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -787,18 +810,18 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (:isearch-mode-map
-  │ 		    :package isearch
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (:isearch-mode-map
+  │                     :package isearch
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; you can use symbol instead of keyword to specify map
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (isearch-mode-map
-  │ 	       :package isearch
-  │ 	       ("M-o" . isearch-moccur)
-  │ 	       ("M-O" . isearch-moccur-all))))
+  │               (isearch-mode-map
+  │                :package isearch
+  │                ("M-o" . isearch-moccur)
+  │                ("M-O" . isearch-moccur-all))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -808,15 +831,15 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (isearch-mode-map
-  │ 		    :package isearch
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (isearch-mode-map
+  │                     :package isearch
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; you can use vectors to remap etc
   │     ((leaf swiper
-  │ 	:ensure t
-  │ 	:bind (([remap isearch-forward] . swiper)))
+  │         :ensure t
+  │         :bind (([remap isearch-forward] . swiper)))
   │      (prog1 'swiper
   │        (unless (fboundp 'swiper) (autoload #'swiper "swiper" nil t))
   │        (declare-function swiper "swiper")
@@ -825,7 +848,7 @@
   │        (leaf-keys (([remap isearch-forward] . swiper)))))
   │ 
   │     ((leaf files
-  │ 	:bind (([(control ?x) (control ?f)] . find-file)))
+  │         :bind (([(control ?x) (control ?f)] . find-file)))
   │      (prog1 'files
   │        (unless (fboundp 'find-file) (autoload #'find-file "files" nil t))
   │        (declare-function find-file "files")
@@ -850,13 +873,13 @@
   │        (autoload #'isearch-moccur "color-moccur" nil t)
   │        (autoload #'isearch-moccur-all "color-moccur" nil t)
   │        (leaf-keys* (("M-s O" . moccur)
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all)))))))
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all)))))))
   └────
 
 
-6.9 :bind-keymap, :bind-keymap* keywords
-────────────────────────────────────────
+6.10 :bind-keymap, :bind-keymap* keywords
+─────────────────────────────────────────
 
   `:bind-keymap' and `:bind-keymap*' provide frontend for keybind
   manager for binding keymap.
@@ -890,14 +913,14 @@
   │        (declare-function isearch-moccur "color-moccur")
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   ("M-o" . isearch-moccur)
-  │ 		   ("M-O" . isearch-moccur-all)))))
+  │                    ("M-o" . isearch-moccur)
+  │                    ("M-O" . isearch-moccur-all)))))
   │ 
   │     ;; multi cons-cell in list will be accepted
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      ("M-o" . isearch-moccur)
-  │ 	      ("M-O" . isearch-moccur-all)))
+  │               ("M-o" . isearch-moccur)
+  │               ("M-O" . isearch-moccur-all)))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -906,29 +929,29 @@
   │        (declare-function isearch-moccur "color-moccur")
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   ("M-o" . isearch-moccur)
-  │ 		   ("M-O" . isearch-moccur-all)))))
+  │                    ("M-o" . isearch-moccur)
+  │                    ("M-O" . isearch-moccur-all)))))
   │ 
   │     ;; bind to nil to unbind shortcut
   │     ((leaf color-moccur
   │        :bind (("M-s" . nil)
-  │ 	      ("M-s o" . isearch-moccur)
-  │ 	      ("M-s i" . isearch-moccur-all)))
+  │               ("M-s o" . isearch-moccur)
+  │               ("M-s i" . isearch-moccur-all)))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur-all) (autoload #'isearch-moccur-all "color-moccur" nil t))
   │        (declare-function isearch-moccur "color-moccur")
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (leaf-keys (("M-s")
-  │ 		   ("M-s o" . isearch-moccur)
-  │ 		   ("M-s i" . isearch-moccur-all)))))
+  │                    ("M-s o" . isearch-moccur)
+  │                    ("M-s i" . isearch-moccur-all)))))
   │ 
   │     ;; nested cons-cell list will be accepted
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (("M-o" . isearch-moccur)
-  │ 	       (("M-O" . isearch-moccur-all))
-  │ 	       ("M-s" . isearch-moccur-some))))
+  │               (("M-o" . isearch-moccur)
+  │                (("M-O" . isearch-moccur-all))
+  │                ("M-s" . isearch-moccur-some))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -939,16 +962,16 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (declare-function isearch-moccur-some "color-moccur")
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   ("M-o" . isearch-moccur)
-  │ 		   ("M-O" . isearch-moccur-all)
-  │ 		   ("M-s" . isearch-moccur-some)))))
+  │                    ("M-o" . isearch-moccur)
+  │                    ("M-O" . isearch-moccur-all)
+  │                    ("M-s" . isearch-moccur-some)))))
   │ 
   │     ;; use keyword at first element to bind specific map
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (:isearch-mode-map
-  │ 	       ("M-o" . isearch-moccur)
-  │ 	       ("M-O" . isearch-moccur-all))))
+  │               (:isearch-mode-map
+  │                ("M-o" . isearch-moccur)
+  │                ("M-O" . isearch-moccur-all))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -958,18 +981,18 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (:isearch-mode-map
-  │ 		    :package color-moccur
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (:isearch-mode-map
+  │                     :package color-moccur
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; specific map at top-level will be accepted
   │     ((leaf color-moccur
   │        :bind
   │        ("M-s O" . moccur)
   │        (:isearch-mode-map
-  │ 	("M-o" . isearch-moccur)
-  │ 	("M-O" . isearch-moccur-all)))
+  │         ("M-o" . isearch-moccur)
+  │         ("M-O" . isearch-moccur-all)))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -979,18 +1002,18 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (:isearch-mode-map
-  │ 		    :package color-moccur
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (:isearch-mode-map
+  │                     :package color-moccur
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; use :package to deffering :isearch-mode-map declared
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (:isearch-mode-map
-  │ 	       :package isearch
-  │ 	       ("M-o" . isearch-moccur)
-  │ 	       ("M-O" . isearch-moccur-all))))
+  │               (:isearch-mode-map
+  │                :package isearch
+  │                ("M-o" . isearch-moccur)
+  │                ("M-O" . isearch-moccur-all))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -1000,18 +1023,18 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (:isearch-mode-map
-  │ 		    :package isearch
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (:isearch-mode-map
+  │                     :package isearch
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; you can use symbol instead of keyword to specify map
   │     ((leaf color-moccur
   │        :bind (("M-s O" . moccur)
-  │ 	      (isearch-mode-map
-  │ 	       :package isearch
-  │ 	       ("M-o" . isearch-moccur)
-  │ 	       ("M-O" . isearch-moccur-all))))
+  │               (isearch-mode-map
+  │                :package isearch
+  │                ("M-o" . isearch-moccur)
+  │                ("M-O" . isearch-moccur-all))))
   │      (prog1 'color-moccur
   │        (unless (fboundp 'moccur) (autoload #'moccur "color-moccur" nil t))
   │        (unless (fboundp 'isearch-moccur) (autoload #'isearch-moccur "color-moccur" nil t))
@@ -1021,15 +1044,15 @@
   │        (declare-function isearch-moccur-all "color-moccur")
   │        (defvar isearch-mode-map)
   │        (leaf-keys (("M-s O" . moccur)
-  │ 		   (isearch-mode-map
-  │ 		    :package isearch
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all))))))
+  │                    (isearch-mode-map
+  │                     :package isearch
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all))))))
   │ 
   │     ;; you can use vectors to remap etc
   │     ((leaf swiper
-  │ 	:ensure t
-  │ 	:bind (([remap isearch-forward] . swiper)))
+  │         :ensure t
+  │         :bind (([remap isearch-forward] . swiper)))
   │      (prog1 'swiper
   │        (unless (fboundp 'swiper) (autoload #'swiper "swiper" nil t))
   │        (declare-function swiper "swiper")
@@ -1038,7 +1061,7 @@
   │        (leaf-keys (([remap isearch-forward] . swiper)))))
   │ 
   │     ((leaf files
-  │ 	:bind (([(control ?x) (control ?f)] . find-file)))
+  │         :bind (([(control ?x) (control ?f)] . find-file)))
   │      (prog1 'files
   │        (unless (fboundp 'find-file) (autoload #'find-file "files" nil t))
   │        (declare-function find-file "files")
@@ -1057,8 +1080,8 @@
   │        (autoload #'isearch-moccur "color-moccur" nil t)
   │        (autoload #'isearch-moccur-all "color-moccur" nil t)
   │        (leaf-keys* (("M-s O" . moccur)
-  │ 		    ("M-o" . isearch-moccur)
-  │ 		    ("M-O" . isearch-moccur-all)))))))
+  │                     ("M-o" . isearch-moccur)
+  │                     ("M-O" . isearch-moccur-all)))))))
   └────
 
 
@@ -1077,7 +1100,7 @@
   You can of course set multiple variables and set the evaluation result
   of the S expression to a variable.
 
-  The value set to `custom-face' should also be quoed to emphasize
+  The value set to `custom-face' should also be quoted to emphasize
   uniformity as `leaf'.
 
   ┌────
@@ -1093,39 +1116,39 @@
   │        (foo-package-to-lambda   . (lambda (elm) (message elm))))
   │      (prog1 'foo-package
   │        (custom-set-variables
-  │ 	'(foo-package-to-enable t "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-disable nil "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-symbol 'symbol "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-lambda (lambda (elm) (message elm)) "Customized with leaf in foo-package block"))))
+  │         '(foo-package-to-enable t "Customized with leaf in foo-package block")
+  │         '(foo-package-to-disable nil "Customized with leaf in foo-package block")
+  │         '(foo-package-to-symbol 'symbol "Customized with leaf in foo-package block")
+  │         '(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
+  │         '(foo-package-to-lambda (lambda (elm) (message elm)) "Customized with leaf in foo-package block"))))
   │ 
   │     ;; multi cons-cell in list will be accepted
   │     ((leaf foo-package
   │        :custom ((foo-package-to-enable   . t)
-  │ 		(foo-package-to-disable  . nil)
-  │ 		(foo-package-to-symbol   . 'symbol)
-  │ 		(foo-package-to-function . #'ignore)
-  │ 		(foo-package-to-lambda   . (lambda (elm) (message elm)))))
+  │                 (foo-package-to-disable  . nil)
+  │                 (foo-package-to-symbol   . 'symbol)
+  │                 (foo-package-to-function . #'ignore)
+  │                 (foo-package-to-lambda   . (lambda (elm) (message elm)))))
   │      (prog1 'foo-package
   │        (custom-set-variables
-  │ 	'(foo-package-to-enable t "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-disable nil "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-symbol 'symbol "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-lambda (lambda (elm) (message elm)) "Customized with leaf in foo-package block"))))
+  │         '(foo-package-to-enable t "Customized with leaf in foo-package block")
+  │         '(foo-package-to-disable nil "Customized with leaf in foo-package block")
+  │         '(foo-package-to-symbol 'symbol "Customized with leaf in foo-package block")
+  │         '(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
+  │         '(foo-package-to-lambda (lambda (elm) (message elm)) "Customized with leaf in foo-package block"))))
   │ 
   │     ;; distribution feature is supported
   │     ((leaf foo-package
   │        :custom (((to-enable1 to-enable2 to-enable3) . t)
-  │ 		((to-disable1 to-disable2 to-disable3) . nil)))
+  │                 ((to-disable1 to-disable2 to-disable3) . nil)))
   │      (prog1 'foo-package
   │        (custom-set-variables
-  │ 	'(to-enable1 t "Customized with leaf in foo-package block")
-  │ 	'(to-enable2 t "Customized with leaf in foo-package block")
-  │ 	'(to-enable3 t "Customized with leaf in foo-package block")
-  │ 	'(to-disable1 nil "Customized with leaf in foo-package block")
-  │ 	'(to-disable2 nil "Customized with leaf in foo-package block")
-  │ 	'(to-disable3 nil "Customized with leaf in foo-package block"))))
+  │         '(to-enable1 t "Customized with leaf in foo-package block")
+  │         '(to-enable2 t "Customized with leaf in foo-package block")
+  │         '(to-enable3 t "Customized with leaf in foo-package block")
+  │         '(to-disable1 nil "Customized with leaf in foo-package block")
+  │         '(to-disable2 nil "Customized with leaf in foo-package block")
+  │         '(to-disable3 nil "Customized with leaf in foo-package block"))))
   │ 
   │     ;; and mix specification is accepted
   │     ((leaf foo-package
@@ -1133,18 +1156,18 @@
   │        (foo-package-to-function . #'ignore)
   │        ((to-symbol1 to-symbol2) . 'baz)
   │        (((to-enable1 to-enable2 to-enable3) . t)
-  │ 	((to-disable1 to-disable2 to-disable3) . nil)))
+  │         ((to-disable1 to-disable2 to-disable3) . nil)))
   │      (prog1 'foo-package
   │        (custom-set-variables
-  │ 	'(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
-  │ 	'(to-symbol1 'baz "Customized with leaf in foo-package block")
-  │ 	'(to-symbol2 'baz "Customized with leaf in foo-package block")
-  │ 	'(to-enable1 t "Customized with leaf in foo-package block")
-  │ 	'(to-enable2 t "Customized with leaf in foo-package block")
-  │ 	'(to-enable3 t "Customized with leaf in foo-package block")
-  │ 	'(to-disable1 nil "Customized with leaf in foo-package block")
-  │ 	'(to-disable2 nil "Customized with leaf in foo-package block")
-  │ 	'(to-disable3 nil "Customized with leaf in foo-package block"))))))
+  │         '(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
+  │         '(to-symbol1 'baz "Customized with leaf in foo-package block")
+  │         '(to-symbol2 'baz "Customized with leaf in foo-package block")
+  │         '(to-enable1 t "Customized with leaf in foo-package block")
+  │         '(to-enable2 t "Customized with leaf in foo-package block")
+  │         '(to-enable3 t "Customized with leaf in foo-package block")
+  │         '(to-disable1 nil "Customized with leaf in foo-package block")
+  │         '(to-disable2 nil "Customized with leaf in foo-package block")
+  │         '(to-disable3 nil "Customized with leaf in foo-package block"))))))
   │ 
   │ (cort-deftest-with-macroexpand leaf/custom-face
   │ '(
@@ -1170,17 +1193,17 @@
   │     ;; multi cons-cell in list will be accepted
   │     ((leaf foo-package
   │        :custom* ((foo-package-to-enable   t)
-  │ 		 (foo-package-to-disable  nil)
-  │ 		 (foo-package-to-symbol   'symbol)
-  │ 		 (foo-package-to-function #'ignore)
-  │ 		 (foo-package-to-lambda   (lambda (elm) (message elm)))))
+  │                  (foo-package-to-disable  nil)
+  │                  (foo-package-to-symbol   'symbol)
+  │                  (foo-package-to-function #'ignore)
+  │                  (foo-package-to-lambda   (lambda (elm) (message elm)))))
   │      (prog1 'foo-package
   │        (custom-set-variables
-  │ 	'(foo-package-to-enable t "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-disable nil "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-symbol 'symbol "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
-  │ 	'(foo-package-to-lambda (lambda (elm) (message elm)) "Customized with leaf in foo-package block"))))))
+  │         '(foo-package-to-enable t "Customized with leaf in foo-package block")
+  │         '(foo-package-to-disable nil "Customized with leaf in foo-package block")
+  │         '(foo-package-to-symbol 'symbol "Customized with leaf in foo-package block")
+  │         '(foo-package-to-function #'ignore "Customized with leaf in foo-package block")
+  │         '(foo-package-to-lambda (lambda (elm) (message elm)) "Customized with leaf in foo-package block"))))))
   └────
 
 
@@ -1223,7 +1246,7 @@
   │     ;; multi cons-cell in list will be accepted
   │     ((leaf alloc
   │        :setq ((gc-cons-threshold . 536870912)
-  │ 	      (garbage-collection-messages . t))
+  │               (garbage-collection-messages . t))
   │        :require t)
   │      (prog1 'alloc
   │        (require 'alloc)
@@ -1233,7 +1256,7 @@
   │     ;; use backquote and comma to set result of sexp
   │     ((leaf alloc
   │        :setq `((gc-cons-threshold . ,(* 512 1024 1024))
-  │ 	       (garbage-collection-messages . t))
+  │                (garbage-collection-messages . t))
   │        :require t)
   │      (prog1 'alloc
   │        (require 'alloc)
@@ -1254,7 +1277,7 @@
   │     ;; :pre-setq setq before `require'
   │     ((leaf alloc
   │      :pre-setq `((gc-cons-threshold . ,(* 512 1024 1024))
-  │ 		 (garbage-collection-messages . t))
+  │                  (garbage-collection-messages . t))
   │      :require t)
   │    (prog1 'alloc
   │      (setq gc-cons-threshold 536870912)
@@ -1266,7 +1289,7 @@
   │     ;; :setq-default to `setq-default'
   │     ((leaf alloc
   │        :setq-default `((gc-cons-threshold . ,(* 512 1024 1024))
-  │ 		       (garbage-collection-messages . t))
+  │                        (garbage-collection-messages . t))
   │        :require t)
   │      (prog1 'alloc
   │        (require 'alloc)
@@ -1288,7 +1311,7 @@
   │     ;; :setf require cons-cell list ONLY.
   │     ((leaf alloc
   │        :setf ((gc-cons-threshold . 536870912)
-  │ 	      (garbage-collection-messages . t))
+  │               (garbage-collection-messages . t))
   │        :require t)
   │      (prog1 'alloc
   │        (require 'alloc)
@@ -1300,7 +1323,7 @@
   │     ((leaf emacs
   │        :setf
   │        (((alist-get "gnu" package-archives) . "http://elpa.gnu.org/packages/")
-  │ 	((alist-get 'vertical-scroll-bars default-frame-alist) . nil)))
+  │         ((alist-get 'vertical-scroll-bars default-frame-alist) . nil)))
   │      (prog1 'emacs
   │        (setf (alist-get "gnu" package-archives) "http://elpa.gnu.org/packages/")
   │        (setf (alist-get 'vertical-scroll-bars default-frame-alist) nil)))))
@@ -1310,7 +1333,7 @@
   │     ;; :setf require cons-cell list ONLY.
   │     ((leaf emacs
   │        :push ((package-archives . '("melpa" . "https://melpa.org/packages/"))
-  │ 	      (auto-mode-alist . '("\\.jpe?g\\'" . image-mode))))
+  │               (auto-mode-alist . '("\\.jpe?g\\'" . image-mode))))
   │      (prog1 'emacs
   │        (push '("melpa" . "https://melpa.org/packages/") package-archives)
   │        (push '("\\.jpe?g\\'" . image-mode) auto-mode-alist)))))
@@ -1378,7 +1401,7 @@
   │     ;; open .html with `web-mode' and .js and .phtml with `web-strict-mode'
   │     ((leaf web-mode
   │        :mode ("\\.html\\'"
-  │ 	      (("\\.js\\'" "\\.p?html?\\'") . web-strict-mode)))
+  │               (("\\.js\\'" "\\.p?html?\\'") . web-strict-mode)))
   │      (prog1 'web-mode
   │        (autoload #'web-mode "web-mode" nil t)
   │        (autoload #'web-strict-mode "web-mode" nil t)
@@ -1392,7 +1415,7 @@
   │        :mode "\\.gp$")
   │      (prog1 'gnuplot
   │        (unless (fboundp 'gnuplot-mode)
-  │ 	 (autoload #'gnuplot-mode "gnuplot" nil t))
+  │          (autoload #'gnuplot-mode "gnuplot" nil t))
   │        (declare-function gnuplot-mode "gnuplot")
   │        (add-to-list 'auto-mode-alist '("\\.gp$" . gnuplot-mode))))))
   │ 
@@ -1432,8 +1455,8 @@
   │        (autoload #'pdf-view-mode "pdf-tools" nil t)
   │        (add-to-list 'magic-mode-alist '("%PDF" . pdf-view-mode))
   │        (eval-after-load 'pdf-tools
-  │ 	 '(progn
-  │ 	    (pdf-tools-install)))))))
+  │          '(progn
+  │             (pdf-tools-install)))))))
   │ 
   │ (cort-deftest-with-macroexpand leaf/magic-fallback
   │   '(
@@ -1446,8 +1469,8 @@
   │        (autoload #'pdf-view-mode "pdf-tools" nil t)
   │        (add-to-list 'magic-fallback-mode-alist '("%PDF" . pdf-view-mode))
   │        (eval-after-load 'pdf-tools
-  │ 	 '(progn
-  │ 	    (pdf-tools-install)))))))
+  │          '(progn
+  │             (pdf-tools-install)))))))
   └────
 
 
@@ -1471,8 +1494,8 @@
   │        (declare-function ace-jump-mode "ace-jump-mode")
   │        (add-hook 'cc-mode-hook #'ace-jump-mode)
   │        (eval-after-load 'ace-jump-mode
-  │ 	 '(progn
-  │ 	    (ace-jump-mode)))))
+  │          '(progn
+  │             (ace-jump-mode)))))
   │ 
   │     ;; multi symbols will be accepted
   │     ((leaf ace-jump-mode
@@ -1505,7 +1528,7 @@
   │        :hook dired-mode-hook)
   │      (prog1 'dired-filter
   │        (unless (fboundp 'dired-filter-mode)
-  │ 	 (autoload #'dired-filter-mode "dired-filter" nil t))
+  │          (autoload #'dired-filter-mode "dired-filter" nil t))
   │        (declare-function dired-filter-mode "dired-filter")
   │        (add-hook 'dired-mode-hook #'dired-filter-mode)))
   │ 
@@ -1564,7 +1587,7 @@
   │     ;; multi strings in list will be accepted
   │     ((leaf leaf
   │        :load-path ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		   "~/.emacs.d/elpa-archive/leaf-browser.el/")
+  │                    "~/.emacs.d/elpa-archive/leaf-browser.el/")
   │        :require t
   │        :config (leaf-init))
   │      (prog1 'leaf
@@ -1576,8 +1599,8 @@
   │     ;; nested strings is supported
   │     ((leaf leaf
   │        :load-path ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		   ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		    "~/.emacs.d/elpa-archive/leaf-browser.el/"))
+  │                    ("~/.emacs.d/elpa-archive/leaf.el/"
+  │                     "~/.emacs.d/elpa-archive/leaf-browser.el/"))
   │        :require t
   │        :config (leaf-init))
   │      (prog1 'leaf
@@ -1589,10 +1612,10 @@
   │     ;; duplicated value is ignored
   │     ((leaf leaf
   │        :load-path ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		   ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		    ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		     ("~/.emacs.d/elpa-archive/leaf.el/"
-  │ 		      ("~/.emacs.d/elpa-archive/leaf.el/")))))
+  │                    ("~/.emacs.d/elpa-archive/leaf.el/"
+  │                     ("~/.emacs.d/elpa-archive/leaf.el/"
+  │                      ("~/.emacs.d/elpa-archive/leaf.el/"
+  │                       ("~/.emacs.d/elpa-archive/leaf.el/")))))
   │        :require t
   │        :config (leaf-init))
   │      (prog1 'leaf
@@ -1604,8 +1627,8 @@
   │     ((leaf leaf
   │        :load-path ("~/.emacs.d/elpa-archive/leaf.el/")
   │        :load-path `(,(mapcar (lambda (elm)
-  │ 			       (concat "~/.emacs.d/elpa-archive/" elm "/"))
-  │ 			     '("leaf.el" "leaf-broser.el" "orglyth.el")))
+  │                                (concat "~/.emacs.d/elpa-archive/" elm "/"))
+  │                              '("leaf.el" "leaf-broser.el" "orglyth.el")))
   │        :require t
   │        :config (leaf-init))
   │      (prog1 'leaf
@@ -1723,9 +1746,9 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (if leafp
-  │ 	   (progn
-  │ 	     (require 'leaf)
-  │ 	     (leaf-init)))))
+  │            (progn
+  │              (require 'leaf)
+  │              (leaf-init)))))
   │ 
   │     ;; multi sexp will accepted and eval them in `and'
   │     ((leaf leaf
@@ -1734,9 +1757,9 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (if (and leafp leaf-avairablep (window-system))
-  │ 	   (progn
-  │ 	     (require 'leaf)
-  │ 	     (leaf-init)))))
+  │            (progn
+  │              (require 'leaf)
+  │              (leaf-init)))))
   │ 
   │     ;; you can use other condition keywords same time
   │     ((leaf leaf
@@ -1746,10 +1769,10 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (when leaf-browserp
-  │ 	 (if (and leafp leaf-avairablep (window-system))
-  │ 	     (progn
-  │ 	       (require 'leaf)
-  │ 	       (leaf-init))))))
+  │          (if (and leafp leaf-avairablep (window-system))
+  │              (progn
+  │                (require 'leaf)
+  │                (leaf-init))))))
   │ 
   │     ;; you want eval sexp before any conditions, you can use :preface
   │     ((leaf leaf
@@ -1763,10 +1786,10 @@
   │        (add-to-list 'load-path "~/.emacs.d/elpa-archive/leaf.el/")
   │        (leaf-load)
   │        (when leaf-browserp
-  │ 	 (if (and leafp leaf-avairablep (window-system))
-  │ 	     (progn
-  │ 	       (require 'leaf)
-  │ 	       (leaf-init))))))))
+  │          (if (and leafp leaf-avairablep (window-system))
+  │              (progn
+  │                (require 'leaf)
+  │                (leaf-init))))))))
   │ 
   │ (cort-deftest-with-macroexpand leaf/when
   │   '(
@@ -1777,8 +1800,8 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (when leafp
-  │ 	 (require 'leaf)
-  │ 	 (leaf-init))))))
+  │          (require 'leaf)
+  │          (leaf-init))))))
   │ 
   │ (cort-deftest-with-macroexpand leaf/unless
   │   '(
@@ -1789,8 +1812,8 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (unless leafp
-  │ 	 (require 'leaf)
-  │ 	 (leaf-init))))))
+  │          (require 'leaf)
+  │          (leaf-init))))))
   └────
 
 
@@ -1812,7 +1835,7 @@
   │        :config (leaf-keywords-init))
   │      (prog1 'leaf-keywords
   │        (when (version< "24.4" emacs-version)
-  │ 	 (leaf-keywords-init))))
+  │          (leaf-keywords-init))))
   │ 
   │     ;; number will be accepted
   │     ((leaf leaf-keywords
@@ -1820,7 +1843,7 @@
   │        :config (leaf-keywords-init))
   │      (prog1 'leaf-keywords
   │        (when (version< "24.4" emacs-version)
-  │ 	 (leaf-keywords-init))))
+  │          (leaf-keywords-init))))
   │ 
   │     ;; quoted number will be accepted
   │     ((leaf leaf-keywords
@@ -1828,7 +1851,7 @@
   │        :config (leaf-keywords-init))
   │      (prog1 'leaf-keywords
   │        (when (version< "24.4" emacs-version)
-  │ 	 (leaf-keywords-init))))
+  │          (leaf-keywords-init))))
   │ 
   │     ;; quoted string will be accepted
   │     ((leaf leaf-keywords
@@ -1836,7 +1859,7 @@
   │        :config (leaf-keywords-init))
   │      (prog1 'leaf-keywords
   │        (when (version< "24.4" emacs-version)
-  │ 	 (leaf-keywords-init))))
+  │          (leaf-keywords-init))))
   │ 
   │     ;; one argument list will be accepted
   │     ((leaf leaf-keywords
@@ -1844,7 +1867,7 @@
   │        :config (leaf-keywords-init))
   │      (prog1 'leaf-keywords
   │        (when (version< "24.4" emacs-version)
-  │ 	 (leaf-keywords-init))))
+  │          (leaf-keywords-init))))
   │ 
   │     ;; one argument list will be accepted
   │     ((leaf leaf-keywords
@@ -1852,7 +1875,7 @@
   │        :config (leaf-keywords-init))
   │      (prog1 'leaf-keywords
   │        (when (version< "24.4" emacs-version)
-  │ 	 (leaf-keywords-init))))))
+  │          (leaf-keywords-init))))))
   └────
 
 
@@ -2063,7 +2086,7 @@
   │     ;; cons-cell used to controll autoload package
   │     ((leaf autorevert
   │        :global-minor-mode ((global-auto-revert-mode . autorevert)
-  │ 			   (show-paren-mode . paren)))
+  │                            (show-paren-mode . paren)))
   │      (prog1 'autorevert
   │        (unless (fboundp 'global-auto-revert-mode) (autoload #'global-auto-revert-mode "autorevert" nil t))
   │        (unless (fboundp 'show-paren-mode) (autoload #'show-paren-mode "paren" nil t))
@@ -2086,7 +2109,7 @@
   │     ;; mix specification will be accepted
   │     ((leaf autoinsert
   │        :global-minor-mode (auto-insert-mode
-  │ 			   ((line-number-mode column-number-mode) . simple)))
+  │                            ((line-number-mode column-number-mode) . simple)))
   │      (prog1 'autoinsert
   │        (unless (fboundp 'auto-insert-mode) (autoload #'auto-insert-mode "autoinsert" nil t))
   │        (unless (fboundp 'line-number-mode) (autoload #'line-number-mode "simple" nil t))
@@ -2142,15 +2165,15 @@
   │     ((leaf leaf
   │        :preface
   │        (defun matu (x)
-  │ 	 (princ (format ">>%s<<" x))
-  │ 	 nil)
+  │          (princ (format ">>%s<<" x))
+  │          nil)
   │        (defun matu-around0 (f &rest args)
-  │ 	 (prog2
-  │ 	     (princ "around0 ==>")
-  │ 	     (apply f args)
-  │ 	   (princ "around0 <==")))
+  │          (prog2
+  │              (princ "around0 ==>")
+  │              (apply f args)
+  │            (princ "around0 <==")))
   │        (defun matu-before0 (&rest args)
-  │ 	 (princ "before0:"))
+  │          (princ "before0:"))
   │        :advice
   │        (:around matu matu-around0)
   │        (:before matu matu-before0))
@@ -2158,18 +2181,18 @@
   │        (autoload #'matu-around0 "leaf" nil t)
   │        (autoload #'matu-before0 "leaf" nil t)
   │        (defun matu (x)
-  │ 	 (princ
-  │ 	  (format ">>%s<<" x))
-  │ 	 nil)
+  │          (princ
+  │           (format ">>%s<<" x))
+  │          nil)
   │        (defun matu-around0
-  │ 	   (f &rest args)
-  │ 	 (prog2
-  │ 	     (princ "around0 ==>")
-  │ 	     (apply f args)
-  │ 	   (princ "around0 <==")))
+  │            (f &rest args)
+  │          (prog2
+  │              (princ "around0 ==>")
+  │              (apply f args)
+  │            (princ "around0 <==")))
   │        (defun matu-before0
-  │ 	   (&rest args)
-  │ 	 (princ "before0:"))
+  │            (&rest args)
+  │          (princ "before0:"))
   │        (advice-add 'matu :around #'matu-around0)
   │        (advice-add 'matu :before #'matu-before0)))
   │ 
@@ -2177,33 +2200,33 @@
   │     ((leaf leaf
   │        :preface
   │        (defun matu (x)
-  │ 	 (princ (format ">>%s<<" x))
-  │ 	 nil)
+  │          (princ (format ">>%s<<" x))
+  │          nil)
   │        (defun matu-around0 (f &rest args)
-  │ 	 (prog2
-  │ 	     (princ "around0 ==>")
-  │ 	     (apply f args)
-  │ 	   (princ "around0 <==")))
+  │          (prog2
+  │              (princ "around0 ==>")
+  │              (apply f args)
+  │            (princ "around0 <==")))
   │        (defun matu-before0 (&rest args)
-  │ 	 (princ "before0:"))
+  │          (princ "before0:"))
   │        :advice ((:around matu matu-around0)
-  │ 		(:before matu matu-before0)))
+  │                 (:before matu matu-before0)))
   │      (prog1 'leaf
   │        (autoload #'matu-around0 "leaf" nil t)
   │        (autoload #'matu-before0 "leaf" nil t)
   │        (defun matu (x)
-  │ 	 (princ
-  │ 	  (format ">>%s<<" x))
-  │ 	 nil)
+  │          (princ
+  │           (format ">>%s<<" x))
+  │          nil)
   │        (defun matu-around0
-  │ 	   (f &rest args)
-  │ 	 (prog2
-  │ 	     (princ "around0 ==>")
-  │ 	     (apply f args)
-  │ 	   (princ "around0 <==")))
+  │            (f &rest args)
+  │          (prog2
+  │              (princ "around0 ==>")
+  │              (apply f args)
+  │            (princ "around0 <==")))
   │        (defun matu-before0
-  │ 	   (&rest args)
-  │ 	 (princ "before0:"))
+  │            (&rest args)
+  │          (princ "before0:"))
   │        (advice-add 'matu :around #'matu-around0)
   │        (advice-add 'matu :before #'matu-before0)))
   │ 
@@ -2211,48 +2234,48 @@
   │     ((leaf leaf
   │        :preface
   │        (defun matu (x)
-  │ 	 (princ (format ">>%s<<" x))
-  │ 	 nil)
+  │          (princ (format ">>%s<<" x))
+  │          nil)
   │        (defun matu-around0 (f &rest args)
-  │ 	 (prog2
-  │ 	     (princ "around0 ==>")
-  │ 	     (apply f args)
-  │ 	   (princ "around0 <==")))
+  │          (prog2
+  │              (princ "around0 ==>")
+  │              (apply f args)
+  │            (princ "around0 <==")))
   │        (defun matu-before0 (&rest args)
-  │ 	 (princ "before0:"))
+  │          (princ "before0:"))
   │        :advice ((:around matu matu-around0)
-  │ 		(:before matu matu-before0)
-  │ 		(:around matu (lambda (f &rest args)
-  │ 				(prog2
-  │ 				    (princ "around1 ==>")
-  │ 				    (apply f args)
-  │ 				  (princ "around1 <=="))))))
+  │                 (:before matu matu-before0)
+  │                 (:around matu (lambda (f &rest args)
+  │                                 (prog2
+  │                                     (princ "around1 ==>")
+  │                                     (apply f args)
+  │                                   (princ "around1 <=="))))))
   │      (prog1 'leaf
   │        (autoload #'matu-around0 "leaf" nil t)
   │        (autoload #'matu-before0 "leaf" nil t)
   │        (defun matu
-  │ 	   (x)
-  │ 	 (princ
-  │ 	  (format ">>%s<<" x))
-  │ 	 nil)
+  │            (x)
+  │          (princ
+  │           (format ">>%s<<" x))
+  │          nil)
   │        (defun matu-around0
-  │ 	   (f &rest args)
-  │ 	 (prog2
-  │ 	     (princ "around0 ==>")
-  │ 	     (apply f args)
-  │ 	   (princ "around0 <==")))
+  │            (f &rest args)
+  │          (prog2
+  │              (princ "around0 ==>")
+  │              (apply f args)
+  │            (princ "around0 <==")))
   │        (defun matu-before0
-  │ 	   (&rest args)
-  │ 	 (princ "before0:"))
+  │            (&rest args)
+  │          (princ "before0:"))
   │        (advice-add 'matu :around #'matu-around0)
   │        (advice-add 'matu :before #'matu-before0)
   │        (advice-add 'matu :around (function
-  │ 				  (lambda
-  │ 				    (f &rest args)
-  │ 				    (prog2
-  │ 					(princ "around1 ==>")
-  │ 					(apply f args)
-  │ 				      (princ "around1 <==")))))))))
+  │                                   (lambda
+  │                                     (f &rest args)
+  │                                     (prog2
+  │                                         (princ "around1 ==>")
+  │                                         (apply f args)
+  │                                       (princ "around1 <==")))))))))
   │ 
   │ (cort-deftest-with-macroexpand leaf/advice-remove
   │   '(
@@ -2270,7 +2293,7 @@
   │     ;; multi lists like ({{adviced-function}} {{advice-function}}) in list will be accepted
   │     ((leaf leaf
   │        :advice-remove ((matu matu-around0)
-  │ 		       (matu matu-before0)))
+  │                        (matu matu-before0)))
   │      (prog1 'leaf
   │        (autoload #'matu-before0 "leaf" nil t)
   │        (autoload #'matu-around0 "leaf" nil t)
@@ -2296,24 +2319,24 @@
   ┌────
   │ (("leaf-sql"
   │   :secret-sql-connection-alist (("Postgres/d125q"
-  │ 				 (sql-product 'postgres)
-  │ 				 (sql-user "d125q")
-  │ 				 (sql-password "password")
-  │ 				 (sql-server "server")
-  │ 				 (sql-port 5432)
-  │ 				 (sql-database "database"))
-  │ 				("MySQL/d125q"
-  │ 				 (sql-product 'mysql)
-  │ 				 (sql-user "d125q")
-  │ 				 (sql-password "password")
-  │ 				 (sql-server "server")
-  │ 				 (sql-port 3306)
-  │ 				 (sql-database "database"))))
+  │                                  (sql-product 'postgres)
+  │                                  (sql-user "d125q")
+  │                                  (sql-password "password")
+  │                                  (sql-server "server")
+  │                                  (sql-port 5432)
+  │                                  (sql-database "database"))
+  │                                 ("MySQL/d125q"
+  │                                  (sql-product 'mysql)
+  │                                  (sql-user "d125q")
+  │                                  (sql-password "password")
+  │                                  (sql-server "server")
+  │                                  (sql-port 3306)
+  │                                  (sql-database "database"))))
   │  ("leaf-erc"
   │   :secret-erc-password           "password"
   │   :secret-erc-nickserv-passwords ((freenode (("nick-one" . "password")
-  │ 					     ("nick-two" . "password")))
-  │ 				  (DALnet   (("nickname" . "password"))))
+  │                                              ("nick-two" . "password")))
+  │                                   (DALnet   (("nickname" . "password"))))
   │   :secret-erc-user-full-name     "Naoya Yamashita"
   │   :secret-erc-nick               "conao3")))
   └────
@@ -2349,7 +2372,7 @@
   │        (sql-connection-alist . some-plstore))
   │      (prog1 'sql
   │        (custom-set-variables
-  │ 	'(sql-connection-alist (leaf-handler-auth sql sql-connection-alist some-plstore) "Customized in leaf `sql' from plstore `some-plstore'"))))
+  │         '(sql-connection-alist (leaf-handler-auth sql sql-connection-alist some-plstore) "Customized in leaf `sql' from plstore `some-plstore'"))))
   │ 
   │     ;; Emulate customizing `erc-password' and `erc-nickserv-passwords'
   │     ;; with values taken from `some-plstore', and `erc-user-full-name'
@@ -2360,18 +2383,18 @@
   │        ((erc-user-full-name erc-nick) . another-plstore))
   │      (prog1 'erc
   │        (custom-set-variables
-  │ 	'(erc-password           (leaf-handler-auth erc erc-password some-plstore) "Customized in leaf `erc' from plstore `some-plstore'")
-  │ 	'(erc-nickserv-passwords (leaf-handler-auth erc erc-nickserv-passwords some-plstore) "Customized in leaf `erc' from plstore `some-plstore'")
-  │ 	'(erc-user-full-name     (leaf-handler-auth erc erc-user-full-name another-plstore) "Customized in leaf `erc' from plstore `another-plstore'")
-  │ 	'(erc-nick               (leaf-handler-auth erc erc-nick another-plstore) "Customized in leaf `erc' from plstore `another-plstore'"))))
+  │         '(erc-password           (leaf-handler-auth erc erc-password some-plstore) "Customized in leaf `erc' from plstore `some-plstore'")
+  │         '(erc-nickserv-passwords (leaf-handler-auth erc erc-nickserv-passwords some-plstore) "Customized in leaf `erc' from plstore `some-plstore'")
+  │         '(erc-user-full-name     (leaf-handler-auth erc erc-user-full-name another-plstore) "Customized in leaf `erc' from plstore `another-plstore'")
+  │         '(erc-nick               (leaf-handler-auth erc erc-nick another-plstore) "Customized in leaf `erc' from plstore `another-plstore'"))))
   │ 
   │     ;; you can use symbol to configure with `leaf-default-plstore'.
   │     ((leaf erc
   │        :pl-custom erc-nick erc-password)
   │      (prog1 'erc
   │        (custom-set-variables
-  │ 	'(erc-nick     (leaf-handler-auth erc erc-nick leaf-default-plstore) "Customized in leaf `erc' from plstore `leaf-default-plstore'")
-  │ 	'(erc-password (leaf-handler-auth erc erc-password leaf-default-plstore) "Customized in leaf `erc' from plstore `leaf-default-plstore'"))))))
+  │         '(erc-nick     (leaf-handler-auth erc erc-nick leaf-default-plstore) "Customized in leaf `erc' from plstore `leaf-default-plstore'")
+  │         '(erc-password (leaf-handler-auth erc erc-password leaf-default-plstore) "Customized in leaf `erc' from plstore `leaf-default-plstore'"))))))
   │ 
   │ (cort-deftest-with-macroexpand leaf/pl-setq
   │   '(
@@ -2381,7 +2404,7 @@
   │        (sql-connection-alist . some-plstore))
   │      (prog1 'sql
   │        (setq sql-connection-alist
-  │ 	     (leaf-handler-auth sql sql-connection-alist some-plstore))))
+  │              (leaf-handler-auth sql sql-connection-alist some-plstore))))
   │     ;; Emulate setting `erc-password' and `erc-nickserv-passwords'
   │     ;; with values taken from `some-plstore', and `erc-user-full-name'
   │     ;; and `erc-nick' with values taken from `another-plstore'.
@@ -2427,7 +2450,7 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (leaf-handler-leaf-protect leaf
-  │ 	 (leaf-init))))
+  │          (leaf-init))))
   │ 
   │     ((leaf leaf
   │        :leaf-protect nil
@@ -2440,18 +2463,18 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (leaf-handler-leaf-protect leaf
-  │ 	 (leaf-init))))
+  │          (leaf-init))))
   │ 
   │     ((leaf-handler-leaf-protect leaf
   │        (leaf-load)
   │        (leaf-init))
   │      (condition-case err
-  │ 	 (progn
-  │ 	   (leaf-load)
-  │ 	   (leaf-init))
+  │          (progn
+  │            (leaf-load)
+  │            (leaf-init))
   │        (error
-  │ 	(leaf-error "Error in `leaf' block.  Error msg: %s"
-  │ 		    (error-message-string err)))))))
+  │         (leaf-error "Error in `leaf' block.  Error msg: %s"
+  │                     (error-message-string err)))))))
   └────
 
 
@@ -2468,9 +2491,9 @@
 
   ┌────
   │ (defcustom leaf-defer-keywords (cdr '(:dummy
-  │ 				      :bind :bind*
-  │ 				      :mode :interpreter :magic :magic-fallback
-  │ 				      :hook :commands))
+  │                                       :bind :bind*
+  │                                       :mode :interpreter :magic :magic-fallback
+  │                                       :hook :commands))
   │   "Specifies a keyword to perform a deferred load.
   │ `leaf' blocks are lazily loaded by their package name
   │ with values for these keywords."
@@ -2484,8 +2507,8 @@
   │      (prog1 'leaf
   │        (autoload #'leaf "leaf" nil t)
   │        (eval-after-load 'leaf
-  │ 	 '(progn
-  │ 	    (leaf-init)))))
+  │          '(progn
+  │             (leaf-init)))))
   │ 
   │     ((leaf leaf
   │        :leaf-defer nil
@@ -2515,8 +2538,8 @@
   │      (prog1 'leaf
   │        (autoload #'leaf "leaf" nil t)
   │        (eval-after-load 'leaf
-  │ 	 '(progn
-  │ 	    (leaf-init)))))
+  │          '(progn
+  │             (leaf-init)))))
   │ 
   │     ((leaf leaf
   │        :leaf-autoload nil
@@ -2524,8 +2547,8 @@
   │        :config (leaf-init))
   │      (prog1 'leaf
   │        (eval-after-load 'leaf
-  │ 	 '(progn
-  │ 	    (leaf-init)))))))
+  │          '(progn
+  │             (leaf-init)))))))
   └────
 
 
@@ -2543,8 +2566,8 @@
   │   '(((leaf annotate
   │       :commands annotate-mode
   │       :bind (("C-c a a" . annotate-annotate)
-  │ 	     ("C-c a ]" . annotate-next-annotation)
-  │ 	     ("C-c a [" . annotate-previous-anotation)))
+  │              ("C-c a ]" . annotate-next-annotation)
+  │              ("C-c a [" . annotate-previous-anotation)))
   │      (prog1 'annotate
   │        (unless (fboundp 'annotate-annotate) (autoload #'annotate-annotate "annotate" nil t))
   │        (unless (fboundp 'annotate-next-annotation) (autoload #'annotate-next-annotation "annotate" nil t))
@@ -2555,22 +2578,22 @@
   │        (declare-function annotate-previous-anotation "annotate")
   │        (declare-function annotate-mode "annotate")
   │        (leaf-keys
-  │ 	(("C-c a a" . annotate-annotate)
-  │ 	 ("C-c a ]" . annotate-next-annotation)
-  │ 	 ("C-c a [" . annotate-previous-anotation)))))
+  │         (("C-c a a" . annotate-annotate)
+  │          ("C-c a ]" . annotate-next-annotation)
+  │          ("C-c a [" . annotate-previous-anotation)))))
   │ 
   │     ((leaf annotate
   │        :leaf-autoload nil
   │        :leaf-defun nil
   │        :commands annotate-mode
   │        :bind (("C-c a a" . annotate-annotate)
-  │ 	      ("C-c a ]" . annotate-next-annotation)
-  │ 	      ("C-c a [" . annotate-previous-anotation)))
+  │               ("C-c a ]" . annotate-next-annotation)
+  │               ("C-c a [" . annotate-previous-anotation)))
   │      (prog1 'annotate
   │        (leaf-keys
-  │ 	(("C-c a a" . annotate-annotate)
-  │ 	 ("C-c a ]" . annotate-next-annotation)
-  │ 	 ("C-c a [" . annotate-previous-anotation)))))))
+  │         (("C-c a a" . annotate-annotate)
+  │          ("C-c a ]" . annotate-next-annotation)
+  │          ("C-c a [" . annotate-previous-anotation)))))))
   └────
 
 
