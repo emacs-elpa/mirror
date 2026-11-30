@@ -2791,3 +2791,8 @@ simple-httpd-1.8.0.20261113.0.tar.sig
 hermes-0.9.1.0.20261113.0.tar.sig
 proof-general-4.6snapshot0.20261127.440.tar.sig
 solarized-theme-2.2.0.0.20261114.16.tar.sig
+zenburn-theme-2.11.0.0.20261129.11.tar.sig
+helm-core-4.0.9.0.20261121.22.tar.sig
+helm-4.0.9.0.20261121.22.tar.sig
+cider-2.1.0snapshot0.20261129.208.tar.sig
+projectile-3.5.0snapshot0.20261129.117.tar.sig
