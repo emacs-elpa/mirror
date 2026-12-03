@@ -2,6 +2,8 @@ Any key activate navigation by tuned search.
 There are minor modes for major modes: Dired, Package Menu.
 Pressing any printable character moves the cursor, allowing
 search-based navigation to major elements.
+"The \";\" key stops the search; if the search failed, move the
+cursor left."
 
 ;; Activation:
 
@@ -40,6 +42,8 @@ in `firstly-search-keys' we activate configured incremental search
 To prevent intererence with major-mode keybindings we create copy
 of keymap with :parent of major-mode map at loading. At minor mode
 activation we set our map copy and set hooks.
+When isearch is active it uses own keys and decide on its own when
+to stop.
 
 For Dired default `isearch-search-fun-in-text-property' function is
 used for search and only in text which have not nil specified "text
@@ -49,6 +53,11 @@ For modes  based on tabulated-list  (Buffer Menu, Package  menu) we
 create  modified version,  `firstly-search-fun-match-text-property'
 function that search  only in text which  have specified properties
 with specified values.
+
+Isearch use post-command-hook to decide whether to pass-through key
+to major-mode isearch keys actually in overriding-terminal-local-map,
+isearch-mode-map used just as a source and reference.
+After many attempts best way found is to advice post-command-hook itself.
 
 Many functions use text properties, to investigate them use:
   M-: (print (text-properties-at (point)))
@@ -60,7 +69,7 @@ To reduce  speed we use `isearch-repeat-on-direction-change' and
 ;; Files:
 
 - first-search.el - common functionality for other files.
-- first-search-{dired,package,buffermenu,bookmarks,recentf}.el -
+- first-search-{dired,package,buffermenu,bookmarks,recentf}.el --
   define user available minor modes for specific major modes.
 
 ;; Other packages from author:
@@ -83,3 +92,5 @@ To reduce  speed we use `isearch-repeat-on-direction-change' and
 - TON (Telegram) address: UQC8rjJFCHQkfdp7KmCkTZCb5dGzLFYe2TzsiZpfsnyTFt9D
 
 ;; TODO:
+- add option to search: normal, from start at activcation, from
+ start for every character
