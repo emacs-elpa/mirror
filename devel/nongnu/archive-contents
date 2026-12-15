@@ -546,12 +546,12 @@
       (:authors ("Tim Vaughan" . "plugd@thelambdalab.xyz"))
       (:commit . "d799c467a1f35934f96d33960d638ddf796f01ba"))])
  (elspell
-  . [(0 0 20261124 19) ((emacs (28 1)) (compat (31 1)))
+  . [(0 1 0 20261214 0) ((emacs (28 1)) (compat (31 1)))
      "Hunspell-compatible spell checker" tar
      ((:url . "https://github.com/astoff/elspell") (:keywords "text")
       (:maintainer "Augusto Stoffel" . "arstoffel@gmail.com")
       (:authors ("Augusto Stoffel" . "arstoffel@gmail.com"))
-      (:commit . "69d3d796b68e2e0001904cab7137f02dd1a8be05"))])
+      (:commit . "cc5175dbb77dacd1f63b48f1f74f7b3985a64f7c"))])
  (emacsql
   . [(4 4 2 0 20261001 0) ((emacs (28 1)))
      "High-level SQL database front-end" tar
@@ -606,13 +606,13 @@
       (:authors ("Connor Smith" . "wconnorsmith@gmail.com"))
       (:commit . "a8151556f63c9d45d0c44c8a7ef9e5a542f3cdc7"))])
  (evil-collection
-  . [(3 0 3 0 20261113 18) ((emacs (29 1)) (evil (1 2 13)))
+  . [(3 0 3 0 20261213 21) ((emacs (29 1)) (evil (1 2 13)))
      "A set of keybindings for Evil mode" tar
      ((:url . "https://github.com/emacs-evil/evil-collection")
       (:keywords "evil" "tools")
       (:maintainer "James Nguyen" . "james@jojojames.com")
       (:authors ("James Nguyen" . "james@jojojames.com"))
-      (:commit . "e3f70c513585086ad83e245829e1de8f72f2de26"))])
+      (:commit . "bbb81536164cdc29271c73f9fdc954e220265044"))])
  (evil-emacs-cursor-model-mode
   . [(0 1 3 0 20260225 15950) ((emacs (29 1)) (evil (1 15 0)))
      "Emacs' cursor model in evil-mode" tar
