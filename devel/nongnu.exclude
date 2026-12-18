@@ -2849,3 +2849,7 @@ elfeed-4.2.2.0.20261114.0.tar.sig
 gptel-0.9.9.6.0.20261129.51.tar.sig
 proof-general-4.6snapshot0.20261213.455.tar.sig
 rust-mode-1.0.6.0.20261002.52.tar.sig
+helm-4.0.9.0.20261204.31.tar.sig
+helm-core-4.0.9.0.20261204.31.tar.sig
+cider-2.1.0snapshot0.20261217.265.tar.sig
+cider-2.1.0snapshot0.20261216.263.tar.sig
