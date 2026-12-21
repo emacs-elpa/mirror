@@ -17,6 +17,7 @@ Supported AI coding CLIs include:
   - Kilo
   - Grok CLI
   - Goose CLI
+  - Atlassian Rovo CLI
   - Cursor CLI
   - Kiro CLI
   - Open Interpreter CLI (Codex-compatible)
@@ -36,8 +37,8 @@ New User Quick Start:
        (ai-code-set-backend 'codex)
        ;; Optional: use a narrower transient menu on smaller frames.
        ;; (setq ai-code-menu-layout 'two-columns)
-       ;; Optional: badge tab-bar tabs that show AI sessions with their state.
-       ;; (ai-code-session-attention-mode 1)
+       ;; Optional: hide session counts and tab badges.
+       ;; (ai-code-session-attention-mode -1)
        (global-set-key (kbd "C-c a") #'ai-code-menu))
 
   2) First 60 seconds:
@@ -50,7 +51,7 @@ Basic configuration example:
 
 (use-package ai-code
   :config
-  ;; use codex as backend, other options are 'pi, 'gemini, 'github-copilot-cli, 'open-interpreter, 'opencode, 'kilo, 'grok, 'goose, 'claude-code-ide, 'claude-code-el, 'claude-code, 'cursor, 'kiro, 'codebuddy, 'aider, 'agent-shell, 'eca
+  ;; use codex as backend, other options are 'pi, 'gemini, 'github-copilot-cli, 'open-interpreter, 'opencode, 'kilo, 'grok, 'goose, 'rovo, 'claude-code-ide, 'claude-code-el, 'claude-code, 'cursor, 'kiro, 'codebuddy, 'aider, 'agent-shell, 'eca
   (ai-code-set-backend 'codex) ;; set your preferred backend
   ;; Optional: use a narrower transient menu on smaller frames
   ;; (setq ai-code-menu-layout 'two-columns)
