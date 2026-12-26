@@ -229,7 +229,7 @@
       (:url . "https://elpa.nongnu.org/nongnu/cdlatex.html")
       (:commit . "fac070f0164ac9f5859cb4cccba7d29a65c337f3"))])
  (cider
-  . [(2 1 0 -4 0 20261224 283)
+  . [(2 1 0 -4 0 20261225 284)
      ((emacs (28)) (clojure-mode (5 19)) (compat (30))
       (parseedn (1 2 1)) (queue (0 2)) (spinner (1 7)) (seq (2 22))
       (sesman (0 3 2)) (transient (0 4 1)))
@@ -243,7 +243,7 @@
 		("Artur Malabarba" . "bruce.connor.am@gmail.com")
 		("Hugo Duncan" . "hugo@hugoduncan.org")
 		("Steve Purcell" . "steve@sanityinc.com"))
-      (:commit . "fb0358f7a4abe1a013a292ca7e29e31fd75b650f"))])
+      (:commit . "2c69e6146bb38b29868f13f12b57eb86af49b28b"))])
  (clojure-mode
   . [(5 24 0 0 20261107 0) ((emacs (27 1)))
      "Major mode for Clojure code" tar
@@ -870,11 +870,11 @@
       (:authors ("Peter" . "craven@gmx.net"))
       (:commit . "52bf07aee6fa2d6e9864c5a4a1f72f15e830d55c"))])
  (geiser-chicken
-  . [(0 17 0 20261106 12) ((emacs (24 4)) (geiser (0 19)))
+  . [(0 17 0 20261224 13) ((emacs (24 4)) (geiser (0 19)))
      "Chicken's implementation of the geiser protocols" tar
      ((:url . "https://gitlab.com/emacs-geiser/chicken")
       (:keywords "languages" "chicken" "scheme" "geiser")
-      (:commit . "b019678711ef29a06a049ec7f80598c24cc74a51"))])
+      (:commit . "7d803f4373b98d345499e158be7b54edc88d333e"))])
  (geiser-gambit
   . [(0 18 1 0 20260727 3) ((emacs (26 1)) (geiser (0 18)))
      "Gambit's implementation of the geiser protocols" tar
@@ -1169,12 +1169,12 @@
       (:authors ("Victor Ren" . "victorhge@gmail.com"))
       (:commit . "b4bffe2abbd021c6fd3f2e361ca89dd211080b1d"))])
  (inf-clojure
-  . [(3 4 0 0 20261218 22) ((emacs (28 1)) (clojure-mode (5 11)))
+  . [(3 4 0 0 20261225 23) ((emacs (28 1)) (clojure-mode (5 11)))
      "Basic interaction with a Clojure REPL" tar
      ((:url . "https://github.com/clojure-emacs/inf-clojure")
       (:keywords "processes" "comint" "clojure")
       (:maintainer "Bozhidar Batsov" . "bozhidar@batsov.dev")
-      (:commit . "61f68c3f4d2a1f476febef335b18e76ef831fc71"))])
+      (:commit . "b33eafb4429eb1882a3aaf51c0257866ef7200f1"))])
  (inf-ruby
   . [(2 9 0 0 20251224 21617) ((emacs (26 1)))
      "Run a Ruby process in a buffer" tar
@@ -1381,13 +1381,13 @@
        ("Jonas Bernoulli" . "emacs.magit@jonas.bernoulli.dev"))
       (:commit . "746581def259baf8755522d11e5485363d5bb14f"))])
  (markdown-mode
-  . [(2 9 -3 0 20261221 32) ((emacs (28 1)))
+  . [(2 9 -3 0 20261225 36) ((emacs (28 1)))
      "Major mode for Markdown-formatted text" tar
      ((:url . "https://jblevins.org/projects/markdown-mode/")
       (:keywords "markdown" "github flavored markdown" "itex")
       (:maintainer "Jason R. Blevins" . "jblevins@xbeta.org")
       (:authors ("Jason R. Blevins" . "jblevins@xbeta.org"))
-      (:commit . "7cecdebb7226e65c0f41b4383f51e4c920b82b35"))])
+      (:commit . "d459eb72b066ecbf141d130cc0f8879ad875ecf8"))])
  (markdown-ts-appear
   . [(0 4 3 0 20261224 1) ((emacs (31 1)))
      "Reveal Markdown source at point" tar
