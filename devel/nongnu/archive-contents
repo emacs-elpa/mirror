@@ -1079,7 +1079,7 @@
       (:authors ("Thierry Volpiatto" . "thievol@posteo.net"))
       (:commit . "9168170bf690506dbbae9eac6d043a787dedd395"))])
  (hermes
-  . [(0 9 7 0 20261226 0)
+  . [(0 9 10 0 20261227 0)
      ((emacs (29 1)) (keymap-popup (0 4 0)) (websocket (1 15))
       (markdown-mode (2 6)))
      "Emacs frontend for Hermes Agent" tar
@@ -1087,7 +1087,7 @@
       (:keywords "tools" "convenience")
       (:maintainer "Yurii Tovarnov" . "jurystepanovich@gmail.com")
       (:authors ("Thanos Apollo" . "public@thanosapollo.org"))
-      (:commit . "b3a6e2397c7764e2e5401ca0ea154b2f54ee42a7"))])
+      (:commit . "1beefbd0b0a56ee2b3e62b17ef5d2f517d15194d"))])
  (hideshowvis
   . [(0 9 0 20260829 1) ((emacs (27 1)))
      "Fringe markers for regions foldable by hideshow.el" tar
@@ -1852,13 +1852,13 @@
       (:keywords "project" "convenience")
       (:commit . "f5fd18aa810c3d3269188cbbd731ddc09006f8f5"))])
  (rust-mode
-  . [(1 0 6 0 20261219 54) ((emacs (25 1)))
+  . [(1 0 6 0 20261227 57) ((emacs (25 1)))
      "A major-mode for editing Rust source code" tar
      ((:url . "https://github.com/rust-lang/rust-mode")
       (:keywords "languages")
       (:maintainer "Mozilla" . "rust-mode@noreply.github.com")
       (:authors ("Mozilla" . "rust-mode@noreply.github.com"))
-      (:commit . "0a2e75dbbb31e9b16a56eee4e9a999d18c8d882f"))])
+      (:commit . "a878ea120c2819d48a2359e2ec19fa68649c7cd2"))])
  (sapling
   . [(0 3 2 0 20260830 1) ((emacs (26 1)) (transient (0 3 0)))
      "Fast interface for Sapling" tar
